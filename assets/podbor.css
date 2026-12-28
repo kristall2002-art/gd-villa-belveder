@@ -1,0 +1,29 @@
+/* Подбор номера и карточки номеров с листаемыми фото — образец «Бережок» */
+.qz{background:var(--card);border-radius:28px;padding:clamp(22px,3.4vw,44px);box-shadow:0 30px 60px -34px rgba(20,40,40,.45);border:1px solid rgba(47,109,79,.22)}
+.qtop{display:flex;align-items:center;gap:18px}.qtop .eyebrow{margin:0;white-space:nowrap}
+.qbar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}.qbar i{display:block;height:100%;width:6%;background:var(--accent);border-radius:6px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.qbody{margin-top:20px}.qz h2{margin-bottom:.35em}.qz .muted{margin-bottom:18px}
+.qos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.qo{display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 16px;border-radius:18px;border:2px solid var(--soft);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.qo:hover,.qo:focus-visible{border-color:var(--accent);transform:translateY(-2px);background:var(--card)}
+.qd{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}.qd label{flex:1 1 180px;font-weight:700;font-size:.92rem}
+.qd input{display:block;width:100%;min-width:0;margin-top:6px;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--soft);background:var(--bg);color:var(--fg);font:inherit;-webkit-appearance:none;appearance:none}
+.qnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}.qlink{background:none;border:0;padding:10px 4px;font:inherit;font-weight:700;color:var(--muted);text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.qstep{animation:qin .4s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes qin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.qres{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.qr{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--bg);border:1px solid rgba(47,109,79,.25)}
+.qr img{width:100%;aspect-ratio:4/3;object-fit:cover}.qr .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.qr h3{margin:0}.qr p{margin:0;font-size:.92rem}.qr .rp{font-family:var(--fh);font-size:1.3rem;color:var(--accent)}
+.qr .btn{width:100%;padding:12px 14px}.qr .btn.ghost{color:var(--fg)}.qr .bs{margin-top:auto;display:grid;gap:8px}
+.qhome{padding-bottom:0}.qall{margin:26px 0 0;text-align:center}
+.rph{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rph::-webkit-scrollbar{display:none}
+.rph .rimg{flex:0 0 100%;scroll-snap-align:start}
+.rcnt{position:sticky;right:10px;align-self:flex-end;flex:0 0 auto;margin:0 0 10px -74px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.58);color:#fff;font-size:.76rem;font-weight:700;pointer-events:none;white-space:nowrap}
+.rfoot a.btn.sm{text-decoration:none}
+.mlinks .mbtn.go{background:var(--accent);color:#fff}
+#podbor,#nomera{scroll-margin-top:20px}
+html[data-hc="1"] .qz,html[data-hc="1"] .qo,html[data-hc="1"] .qr{background:#fff;color:#000;border-color:#000}
+@media (max-width:560px){.qos{grid-template-columns:repeat(2,minmax(0,1fr))}.qo{min-height:56px;padding:10px}.qz{border-radius:22px}}
+/* узкий телефон: название короткое, «Забронировать» в шапке помещается */
+@media (max-width:380px){.hdr .hbtn{display:inline-flex;font-size:.82rem;padding:9px 13px}}
