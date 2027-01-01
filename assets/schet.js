@@ -1,13 +1,17 @@
 /* Счётчик агентства «Всети» на сайте дома (Сергей 27.12): открытая страница, экскурсия, нажатые кнопки. Без cookies, хранилища, имён и адресов: уходят название сайта, страница, действие, телефон или компьютер.
-   ?k=1 — наш просмотр, метка сама переходит на следующие страницы. Страницы внутри экскурсии открытиями не считаются. Действия пишет autoschool_visits/counter.py, сводка — engine/tools/watch_doma.py. */
+   ?k=1 — наш просмотр, метка сама переходит на следующие страницы. Страницы внутри экскурсии открытиями не считаются. Действия пишет autoschool_visits/counter.py, сводка — engine/tools/watch_doma.py.
+   w=2 и e=chel — было ли на странице действие человека (да или ничего, без времени и числа), робот без действий в заходы не идёт (KATE 01.01.2027, образец — schet.js «Автошкол»). */
 (function () {
   try {
     if (!/\.vseti-site\.ru$/.test(location.hostname)) return;
     var q = location.search, inside = top !== self; if (inside) try { q = top.location.search; } catch (e) {}
     var k = /[?&]k=1\b/.test(q) ? 1 : 0, was = {}, n = 0, p = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '').toLowerCase();
-    var base = 'https://rinazolotareva.ru/vseti-api/avto-hit?s=' + location.hostname.split('.')[0] + '&p=' + p + '&k=' + k + '&w=' + (navigator.webdriver ? 1 : 0) + '&m=' + (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 1 : 0) + '&e=';
+    var base = 'https://rinazolotareva.ru/vseti-api/avto-hit?s=' + location.hostname.split('.')[0] + '&p=' + p + '&k=' + k + '&w=' + (navigator.webdriver ? 1 : 2) + '&m=' + (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 1 : 0) + '&e=';
     var post = function (e) { if (!(navigator.sendBeacon && navigator.sendBeacon(base + e))) new Image().src = base + e; };
-    var once = function (e) { if (!was[e]) { was[e] = 1; post(e); } };
+    var once = function (e) { if (!was[e]) { was[e] = 1; post(e); if (e === 'view') tell(); } };
+    var tell = function () { if (chel === 1 && (inside || was.view)) { chel = 2; post('chel'); } };   /* внутри экскурсии открытие страницы не пишется, а касание считается */
+    var chel = 0, mv = 0, dey = function (e) { if (!e.isTrusted || chel) return; if (e.type === 'mousemove' && (!(e.movementX || e.movementY) || ++mv < 3)) return; chel = 1; tell(); };
+    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'mousemove'].forEach(function (t) { addEventListener(t, dey, { capture: true, passive: true }); });
     var act = function (e, each) { if (!inside) once('view'); if (each) post(e); else once(e); };
     if (!inside) var iv = setInterval(function () { if (document.visibilityState === 'visible' && ++n >= 3) { clearInterval(iv); once('view'); } }, 1000);
     document.addEventListener('click', function (e) {
